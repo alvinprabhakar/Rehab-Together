@@ -1,60 +1,28 @@
 # Rehab Together
 
-A voice-first diary for multidisciplinary paediatric rehabilitation.
+A hackathon prototype for multidisciplinary paediatric rehabilitation. A caregiver describes an everyday routine, reviews what was captured, and chooses whether to share it. The therapy team can compare shared notes and review suggested links to six existing demo goals.
 
-Families see what happens during everyday routines such as dressing, meals, and play. Between therapy visits, details about what a child did independently, where they needed help, and what happened next can be hard to recall. Rehab Together lets a caregiver describe an observation once, review it, and share it with the therapy team. A therapist can ask a follow-up on the same note, and the caregiver can answer by voice or text.
-
-## Start the prototype
-
-From the repository folder containing `docker-compose.yml`, run:
+## Start for judging
 
 ```sh
 docker compose up --build
 ```
 
-Open [http://localhost:8080](http://localhost:8080). The app starts without API keys or an `.env` file.
+Open http://localhost:8080. No environment file, packages to install inside the app, or API keys are required. The build pulls the Python base image if needed. Without Docker, run `python3 server.py` using Python 3.12. The server uses the Python standard library. Voice capture and playback, goal matching, and demo storage run in the browser.
 
-### Run without Docker
+## Try the demo
 
-Use Python 3.12. The server uses the standard library, so there are no `pip` packages to install.
+1. Open Caregiver and choose Try the sample. The sample contains Tamil mixed with English.
+2. Correct a detail using Edit text, or try Correct by voice and say “He fastened the left shoe himself. I put on the right shoe.”
+3. Confirm and save privately. Check Therapy team to verify the note stays private.
+4. Return to Caregiver and share the note. In Therapy team, open a goal to inspect its supporting excerpt. Use the comparison panel to compare two observations about getting ready for school.
 
-**Windows**
+Chrome-family browsers with available speech services can offer live transcription and read-back. Browser speech recognition may use the browser vendor's online service and can struggle with accents, noise, or switches between languages mid-sentence. The selector sets the recognition locale and requests a matching read-back voice. The app reads back the captured wording and does not translate it. The sample is a scripted transcript with optional device playback. Live correction understands the demonstrated shoe correction; edit text for other corrections. The app preserves partial results where available and offers a retry or typed edit.
 
-```powershell
-py server.py
-```
+Goal suggestions use local phrase matching. They are reviewable examples, not clinical assessments. Demo data is stored in the browser. The two views simulate a handoff in the same browser and do not implement authentication or cross-device sharing. Use fictional data only.
 
-**macOS or Linux**
+## Demo the two-way follow-up
 
-```sh
-python3 server.py
-```
+After sharing an observation, open its card under **Therapy team → Shared timeline**. Dictate or type one therapist reply, review it, and select **Send therapist reply**. For example, “Next time, could you tell me whether he held the bench with one hand or both?”
 
-Keep the terminal open while testing. Press `Ctrl+C` to stop the server.
-
-## Two-minute judging walkthrough
-
-| Step | What to do | Expected result |
-| --- | --- | --- |
-| 1. Save privately | In **Caregiver**, select **Try the sample**. Review the observation, then select **Confirm and save privately**. | The new note is marked **Private**. It stays out of the **Therapy team** timeline, which already contains sample entries. |
-| 2. Share the observation | Select **Share with team** on the new note. Open **Therapy team → Shared timeline** and find the newest entry. | The sample suggests four goal links across physiotherapy, occupational therapy, behavioural therapy, and sensory integration. Open a link to see the words that support it. |
-| 3. Ask a follow-up | Under **Follow-up** on the same note, dictate or type “Did he hold the bench with one hand or both?” Select **Send therapist reply**. | The therapist’s question appears on the observation. |
-| 4. Answer as the caregiver | Switch to **Caregiver** and find **Follow-up** on that same note. Listen to or read the reply. Dictate or type “He held the bench with both hands,” then select **Send caregiver answer**. | Both messages appear in both views and persist after refreshing the page. |
-
-## Try live voice
-
-Select the voice language in **Caregiver**, then choose **Record an observation** or **Dictate by voice** on a follow-up. Allow microphone access, speak, and review the transcript before saving or sending. The language selector offers Indian English, Kannada, and Tamil. Accent, background noise, and switching languages mid-sentence can affect transcription.
-
-Live transcription and read-back depend on the browser and its speech services. If voice is unavailable, use **Try the sample** or type directly. The entire two-way flow can be tested with typed replies and no API keys.
-
-## How it works
-
-- Python serves the app. The browser handles speech recognition and text-to-speech where available.
-- Local phrase matching suggests links to preloaded goals across physiotherapy, occupational therapy, behavioural therapy, sensory integration, speech and language therapy, and vision rehabilitation. No paid AI model is required.
-- Custom notes can save and share successfully even when the app shows **No matching therapy goal**. Try the built-in sample to see all four expected suggestions.
-
-## Prototype scope
-
-This is a same-browser demo. Switch between **Caregiver** and **Therapy team** in the same browser profile to test the handoff. Observations and replies are stored in that browser. Each shared observation supports one therapist reply and one caregiver answer.
-
-Use fictional data only. Goal links are suggestions for therapist review.
+In **Caregiver**, find the same observation and select **Listen to therapist reply**, or read it on screen. Dictate or type the answer, review it, and select **Send caregiver answer**. Both messages appear on the same observation in both views and persist across refreshes in that browser. The language selector in Caregiver also controls therapist dictation. Playback uses the locale selected when the message was sent.
