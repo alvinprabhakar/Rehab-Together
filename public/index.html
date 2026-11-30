@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f3">
+  <title>Rehab Together</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <span class="brand">Rehab Together</span>
+      <nav aria-label="Demo views">
+        <button data-view="caregiver" aria-pressed="true">Caregiver</button>
+        <button data-view="team" aria-pressed="false">Therapy team</button>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="caregiver">
+      <div class="intro">
+        <p class="eyebrow">Aarav’s demo profile</p>
+        <h1>Home observations</h1>
+        <p>Tell us what happened during an everyday routine. Review it before sharing it with your therapy team.</p>
+      </div>
+      <section class="card capture" aria-labelledby="capture-title">
+        <h2 id="capture-title">New observation</h2>
+        <label for="language">Voice language</label>
+        <select id="language">
+          <option value="en-IN">English (India)</option>
+          <option value="kn-IN">Kannada</option>
+          <option value="ta-IN">Tamil</option>
+        </select>
+        <div class="actions">
+          <button id="record" class="primary">Record an observation</button>
+          <button id="sample">Try the sample</button>
+          <button id="type">Type instead</button>
+        </div>
+        <p class="hint">Use fictional details. Live voice depends on your browser. The sample and text entry work without a speech service.</p>
+        <p id="status" class="status" role="status"></p>
+        <form id="draft" hidden>
+          <label for="routine">Routine</label>
+          <input id="routine" maxlength="80" value="Getting ready for school" required>
+          <details id="original-wrap" hidden>
+            <summary>Original transcript</summary>
+            <p id="original"></p>
+          </details>
+          <label for="review">Review and confirm what happened</label>
+          <textarea id="review" rows="5" maxlength="2000" required></textarea>
+          <div class="actions">
+            <button type="button" id="edit">Edit text</button>
+            <button type="button" id="read">Hear read-back</button>
+            <button type="button" id="reply">Correct by voice</button>
+            <button type="button" id="clarify" hidden>Repeat unclear part</button>
+            <button class="primary" type="submit">Confirm and save privately</button>
+          </div>
+        </form>
+      </section>
+      <section aria-labelledby="notes-title">
+        <h2 id="notes-title">Saved observations</h2>
+        <div id="notes" class="note-grid"></div>
+      </section>
+    </section>
+    <section id="team" hidden>
+      <div class="intro">
+        <p class="eyebrow">Aarav’s demo profile</p>
+        <h1>Therapy team</h1>
+        <p>Review shared observations and the caregiver’s words behind each suggested goal.</p>
+      </div>
+      <section class="card" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Compare the same routine</h2>
+        <div class="comparison-controls">
+          <label>First observation <select id="first"></select></label>
+          <label>Second observation <select id="second"></select></label>
+        </div>
+        <div id="comparison" class="note-grid" aria-live="polite"></div>
+      </section>
+      <h2>Shared timeline</h2>
+      <div id="timeline" class="note-grid"></div>
+      <details class="card">
+        <summary>Existing therapy goals</summary>
+        <ul id="goals"></ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
